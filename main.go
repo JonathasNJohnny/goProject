@@ -2,8 +2,10 @@ package main
 
 import (
 	"fmt"
-	"os"
+	"log"
 
+	"github.com/JonathasNJohnny/goProject/src/controller/routes"
+	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 )
 
@@ -13,5 +15,10 @@ func main() {
 		fmt.Println("Error loading .env file")
 		return
 	}
-	fmt.Println(os.Getenv("HELLOWORLD"))
+
+	router := gin.Default()
+	routes.InitRoutes(&router.RouterGroup)
+	if err := router.Run(":8080"); err != nil {
+		log.Fatal(err)
+	}
 }

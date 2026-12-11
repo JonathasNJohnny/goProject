@@ -7,7 +7,7 @@ import (
 )
 
 func InitRoutes(r *gin.RouterGroup) {
-	r.GET("/getUserById/:id", userController.GetUserById)
+	r.GET("/getUserById/:id", userController.GetUserByID)
 	r.GET("/getUserByEmail/:email", userController.GetUserByEmail)
 	r.POST("/createUser", userController.CreateUser)
 	r.PUT("/updateUser/:id", userController.UpdateUser)
